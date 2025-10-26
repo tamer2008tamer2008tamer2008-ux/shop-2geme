@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop2Game - شحن جواهر فري فاير</title>
+<style>
+  body {
+    font-family: "Cairo", sans-serif;
+    background: #f5f6fa;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #222;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    padding: 25px;
+  }
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+  input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 15px;
+    outline: none;
+  }
+  button {
+    width: 100%;
+    padding: 13px;
+    background: #d63031;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover { background: #c0392b; }
+  .success-box {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 14px;
+    background: #eafaf1;
+    border: 2px solid #b7ebc6;
+  }
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    margin: auto;
+    border-radius: 50%;
+    background: #27ae60;
+    color: #fff;
+    font-size: 30px;
+    line-height: 60px;
+  }
+  .success-box h2 {
+    margin: 10px 0 5px;
+  }
+  .footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<header>💎 Shop2Game - شحن جواهر فري فاير</header>
+
+<div class="container" id="mainBox">
+  <label>أدخل معرف اللاعب (ID)</label>
+  <input type="text" id="playerId" placeholder="مثال: 123456789">
+
+  <label>اختر عدد الجواهر</label>
+  <select id="gemsSelect">
+    <option value="100">100 جوهرة</option>
+    <option value="310">310 جوهرة</option>
+    <option value="520">520 جوهرة</option>
+    <option value="1080">1080 جوهرة</option>
+  </select>
+
+  <button onclick="confirmCharge()">تأكيد العملية</button>
+</div>
+
+<div class="container success-box" id="successBox">
+  <div class="success-icon">✓</div>
+  <h2>عملية ناجحة</h2>
+  <p id="successText">تم شحن الجواهر بنجاح.</p>
+  <button style="background:#222;margin-top:15px" onclick="goHome()">العودة للصفحة الرئيسية</button>
+</div>
+
+<div class="footer">
+ حقيقي .<br>
+  © 2025 Shop2Game Replica
+</div>
+
+<script>
+  function confirmCharge() {
+    const id = document.getElementById('playerId').value.trim();
+    const gems = document.getElementById('gemsSelect').value;
+    if (id === "") {
+      alert("من فضلك أدخل معرف اللاعب أولاً!");
+      return;
+    }
+    // إخفاء الصندوق الأول
+    document.getElementById("mainBox").style.display = "none";
+    // عرض نتيجة النجاح
+    document.getElementById("successBox").style.display = "block";
+    document.getElementById("successText").innerText =
+      `تم شحن ${gems} جوهرة إلى الحساب ${id} بنجاح ✅`;
+  }
+
+  function goHome() {
+    document.getElementById("successBox").style.display = "none";
+    document.getElementById("mainBox").style.display = "block";
+    document.getElementById("playerId").value = "";
+  }
+</script>
+</body>
+</html>
